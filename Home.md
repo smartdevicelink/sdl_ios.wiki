@@ -1,11 +1,11 @@
 ### Welcome to the SmartDeviceLink-iOS Wiki!
 
 
-#### General
+##### General
 * [Roadmap](https://github.com/smartdevicelink/SmartDeviceLink-iOS/wiki/Roadmap)
 
-#### Contributors
+##### Contributors
 * Nothing is here yet!
 
-#### Spec
+##### Spec
 * The most recent spec can currently be found [here](https://github.com/smartdevicelink/sdl_core/blob/master/src/components/interfaces/MOBILE_API.xml)
