@@ -8,4 +8,4 @@
 * Nothing is here yet!
 
 ##### Spec
-* The most recent spec can currently be found [here](https://github.com/smartdevicelink/sdl_core/blob/master/src/components/interfaces/MOBILE_API.xml)
+* The most recent API spec can currently be found [here](https://github.com/smartdevicelink/sdl_core/blob/master/src/components/interfaces/MOBILE_API.xml)
