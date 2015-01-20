@@ -1,4 +1,4 @@
-## Welcome to the SmartDeviceLink-iOS Wiki!
+### Welcome to the SmartDeviceLink-iOS Wiki!
 
 
 #### General
