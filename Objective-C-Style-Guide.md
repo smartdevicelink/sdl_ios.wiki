@@ -11,7 +11,8 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 
 
 ## Comments
-* Block comments should only exist for generated documentation. Inline comments should be used to explain why a particular piece of code exists, not what it does, which ought to be obvious if well written.
+* Block comments should only exist for generated documentation. 
+* Inline comments should be used only if the time spent writing the comments is less than the time it would take someone with zero context to understand what you are doing. If you find yourself writing a lot of comments, the code should probably be broken apart or refactored for clarity.
 
 #### Pragma
 * `#pragma mark` methods into logical clusters. Use `#pragma mark -` for major functionality groups, `#pragma mark` for minor functionality groups.
