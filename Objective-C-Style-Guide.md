@@ -38,7 +38,23 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 * Properties should be declared `nonatomic` by default unless there is a very good reason to use `atomic`, which will be rare.
 
 #### Instance Variables
-* If a property is mutable as an implementation detail, and does not need to be exposed as mutable, expose an immutable type for that property instead, and declare the ivar as mutable.
+* Collections should rarely, or never, be exposed publicly as mutable, they should also be read-only as much as possible. Collections that are mutable in the implementation should be exposed as so:
+
+```objc
+file.h
+
+@property (nonatomic, readonly) NSArray *array;
+
+file.m
+
+@property (nonatomic) NSMutableArray *mutableArray;
+
+- (NSArray *)array {
+    return [self.mutableArray copy];
+}
+
+```
+
 * Except for the above rule, always create properties instead of iVars. Private properties should be generated in an interface extension.
 * iVars should be prefixed with an underscore, like implicitly synthesized ones.
 * Access properties by iVar only if in `-init`, `-dealloc`, or a custom accessor.
@@ -159,3 +175,7 @@ NSString *someOtherString = optionalValue ?: defaultValue;
 * Never use exceptions for flow control, only for programmer error.
 * Use NSError to indicate all other fault types. To indicate that a method may error, receive an `NSError **` parameter.
 * Make sure to test for nullability on the error argument before setting it.
+
+
+## Preventing Bugs
+* Only iterate over immutable collections. Convert mutable collections to immutable ones
