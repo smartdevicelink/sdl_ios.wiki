@@ -79,11 +79,72 @@ You can support an AppLink enabled head by adding the protocol string `com.ford.
 
 ### SDL Sample Code
 
+#### Creating the SDLProxy
+When creating a proxy, you will likely want a class to manage the Proxy and related functions for you. The example project located in this repository has a class called "ProxyManager" to serve this function. One important, somewhat odd note, is that when the proxy is created, it will immediately start. This means that you should only build the Proxy object when you are ready to search for connections. For production apps using iAP, this is early. However, when debugging using Wi-Fi, you may want to tie this to a button press, since the search can timeout.
+
+Another odd note is that if a connection disconnects for any reason, you will receive an `onProxyClosed` callback through the `SDLListener` delegate (see below), and you will have to completely discard and rebuild the proxy object.
+
+The example app's `startProxyWithTransportType` handles starting up the proxy when necessary. The proxy object should be stored as a property of it's parent class.
+
+```objc
+switch (transportType) {
+    case ProxyTransportTypeTCP: {
+        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self tcpIPAddress:[Preferences sharedPreferences].ipAddress tcpPort:[Preferences sharedPreferences].port];
+    } break;
+    case ProxyTransportTypeIAP: {
+        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self];
+    } break;
+    default: NSAssert(NO, @"Unknown transport setup: %@", @(transportType));
+}
+```
+
 #### SDLProxyListener
 
-#### Creating the SDLProxy
+Note in the following lines, that there is a call to pass a `listener` into the build method.
+
+```objc
+self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self tcpIPAddress:[Preferences sharedPreferences].ipAddress tcpPort:[Preferences sharedPreferences].port]
+self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self];
+```
+
+This is an object that conforms to the `SDLProxyListener` protocol. This could be the object holding the reference to the proxy, as it is here.
 
 #### Implement -[SDLProxyListenter:onProxyOpened] and other delegate methods
+The `SDLProxyListener` protocol has four required methods:
+
+```objc
+-(void) onOnDriverDistraction:(SDLOnDriverDistraction*) notification;
+-(void) onOnHMIStatus:(SDLOnHMIStatus*) notification;
+-(void) onProxyClosed;
+-(void) onProxyOpened;
+```
+
+`onProxyOpened` is called when a connection is established between the head unit and your application. This is the place to set whatever state you need to, to know that your application is connected. It is also where you must send a register request with your app's information to the vehicle. The example app uses the following basic code:
+
+```objc
+self.state = ProxyStateConnected;
+    
+SDLRegisterAppInterface *registerRequest = [SDLRPCRequestFactory buildRegisterAppInterfaceWithAppName:SDLAppName languageDesired:[SDLLanguage EN_US] appID:SDLAppId];
+[self.proxy sendRPC:registerRequest];
+```
+
+When the proxy is closed, you will receive a call to `onProxyClosed`. This is where you will reset the state of the proxy, because remember, when a connection is closed, it is assumed that you will destroy the current proxy. The example app runs a method called `resetProxyWithTransportType:` that runs the following:
+
+```objc
+[self stopProxy];
+[self startProxyWithTransportType:transportType];
+```
+
+`stopProxy` does the following:
+
+```objc
+self.state = ProxyStateStopped;
+
+if (self.proxy != nil) {
+    [self.proxy dispose];
+    self.proxy = nil;
+}
+```
 
 #### -[SDLProxyListener:onOnHMIStatus]
 
