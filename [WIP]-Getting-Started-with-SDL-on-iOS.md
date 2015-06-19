@@ -30,7 +30,7 @@ iOS 5 introduced the capability for an iOS application to maintain a connection 
 
 To enable the feature for your application, select your application's build target, go to Capabilities, enable Background Modes, and select the External accessory communication mode.
 
-[TODO: insert picture]
+![Enable External Accessory Background Mode](http://i.imgur.com/zxn4lsb.png)
 
 ### Adding the SDL Framework to your project
 
@@ -96,4 +96,3 @@ When your app receives `onOnHMIStatus` it has changed HMI states on the head uni
 #### Setting up the proxy
 
 ### Building your application
-
