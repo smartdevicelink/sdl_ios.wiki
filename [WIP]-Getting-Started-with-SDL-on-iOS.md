@@ -32,10 +32,6 @@ To enable the feature for your application, select your application's build targ
 
 ![Enable External Accessory Background Mode](http://i.imgur.com/zxn4lsb.png)
 
-### Adding the SDL Framework to your project
-
-[TODO: insert cocoapods distribution instructions]
-
 ### SDL protocol strings
 Your application must support a set of smartdevicelink protocol strings in order to be connected to smartdevicelink enabled head units. Go to your application's .plist, add a row titled "Supported external accessory protocols" and adding the following strings to the array. Note: This is not required if you're only testing by connected to a wifi enabled head unit, but is required for USB and Bluetooth enabled head units.
 
@@ -80,7 +76,7 @@ You can support an AppLink enabled head by adding the protocol string `com.ford.
 ### SDL Sample Code
 
 #### Creating the SDLProxy
-When creating a proxy, you will likely want a class to manage the Proxy and related functions for you. The example project located in this repository has a class called "ProxyManager" to serve this function. One important, somewhat odd note, is that when the proxy is created, it will immediately start. This means that you should only build the Proxy object when you are ready to search for connections. For production apps using iAP, this is early. However, when debugging using Wi-Fi, you may want to tie this to a button press, since the search can timeout.
+When creating a proxy, you will likely want a class to manage the Proxy and related functions for you. The example project located in this repository has a class called "ProxyManager" to serve this function. One important, somewhat odd note, is that when the proxy is created, it will immediately start. This means that you should only build the Proxy object when you are ready to search for connections. For production apps using iAP, this is early, since it ought to be ready for an iAP connection the entire time your app is available. However, when debugging using Wi-Fi, you may want to tie this to a button press, since the search can timeout.
 
 Another odd note is that if a connection disconnects for any reason, you will receive an `onProxyClosed` callback through the `SDLListener` delegate (see below), and you will have to completely discard and rebuild the proxy object.
 
@@ -89,7 +85,7 @@ The example app's `startProxyWithTransportType` handles starting up the proxy wh
 ```objc
 switch (transportType) {
     case ProxyTransportTypeTCP: {
-        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self tcpIPAddress:[Preferences sharedPreferences].ipAddress tcpPort:[Preferences sharedPreferences].port];
+        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self tcpIPAddress:@"192.168.1.1" tcpPort:@"1234"];
     } break;
     case ProxyTransportTypeIAP: {
         self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self];
@@ -160,8 +156,20 @@ if ((notification.hmiLevel == [SDLHMILevel FULL]) && self.isFirstHMIFull) {
 
 #### WiFi vs. iAP
 
-#### -[SDLProxyListener:tearDownProxy]
+As described in the section "Creating the SDLProxy", you need will have separate setup for either WiFi (debugging) and iAP (production) code.
 
-#### Setting up the proxy
+```objc
+switch (transportType) {
+    case ProxyTransportTypeTCP: {
+        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self tcpIPAddress:@"192.168.1.1" tcpPort:@"1234"];
+    } break;
+    case ProxyTransportTypeIAP: {
+        self.proxy = [SDLProxyFactory buildSDLProxyWithListener:self];
+    } break;
+    default: NSAssert(NO, @"Unknown transport setup: %@", @(transportType));
+}
+```
+
+When creating for WiFi, you will want to know the IP address and port of the Core system you are testing with. With IAP connections, you will use the "build" method without setting an IP and Port, and IAP will automatically be activated.
 
 ### Building your application
