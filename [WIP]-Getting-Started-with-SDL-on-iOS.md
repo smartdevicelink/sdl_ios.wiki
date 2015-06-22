@@ -171,5 +171,3 @@ switch (transportType) {
 ```
 
 When creating for WiFi, you will want to know the IP address and port of the Core system you are testing with. With IAP connections, you will use the "build" method without setting an IP and Port, and IAP will automatically be activated.
-
-### Building your application
