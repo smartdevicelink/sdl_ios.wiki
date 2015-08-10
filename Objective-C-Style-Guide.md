@@ -56,7 +56,7 @@ file.m
 
 ```
 
-* Except for the above rule, always create properties instead of iVars. Private properties should be generated in an interface extension.
+* Always create properties instead of iVars. Private properties should be generated in an interface extension.
 * iVars should be prefixed with an underscore, like implicitly synthesized ones.
 * Access properties by iVar only if in `-init`, `-dealloc`, or a custom accessor.
 
