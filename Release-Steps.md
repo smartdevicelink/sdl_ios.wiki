@@ -1,0 +1,16 @@
+When working on a new release, there are a few steps that need to be taken. This should eventually be wrapped up in a script, but for now it's manual. [See this example commit](https://github.com/smartdevicelink/sdl_ios/commit/f038a72665a3dd8efc0eff9e2e4f5db8e5105ede).
+
+1. Run [clang-format](http://clang.llvm.org/docs/ClangFormat.html) using the [style file in the github repository](https://github.com/smartdevicelink/sdl_ios/blob/release/4.0.0/.clang-format). In terminal, run the script like this: `clang-format -i -style=file ./SmartDeviceLink-iOS/SmartDeviceLink/*`
+
+1. The project file's version should be bumped to the new version number.
+![Change the version in the xcode project version field](https://www.evernote.com/l/APrEY9AhYeJLfKNt0qBm4oQRBOKl_NC7K5QB/image.png)
+
+1. Change the version in [SDLProxy.m](https://github.com/smartdevicelink/sdl_ios/blob/b9c3d9f2ba9b3283505eb1ecf14449d667a08e79/SmartDeviceLink-iOS/SmartDeviceLink/SDLProxy.m#L45).
+
+1. Change the version number [in the podspec](https://github.com/smartdevicelink/sdl_ios/blob/f038a72665a3dd8efc0eff9e2e4f5db8e5105ede/SmartDeviceLink-iOS.podspec).
+
+1. Change the README to reference the most current version.
+
+1. Add the exhaustive changes to the CHANGELOG file.
+
+1. When creating the release, add the highlights of the changes.
