@@ -1,8 +1,8 @@
 When working on a new release, there are a few steps that need to be taken. This should eventually be wrapped up in a script, but for now it's manual. [See this example commit](https://github.com/smartdevicelink/sdl_ios/commit/f038a72665a3dd8efc0eff9e2e4f5db8e5105ede).
 
-1. Run [clang-format](http://clang.llvm.org/docs/ClangFormat.html) using the [style file in the github repository](https://github.com/smartdevicelink/sdl_ios/blob/release/4.0.0/.clang-format). In terminal, run the script like this: `clang-format -i -style=file ./SmartDeviceLink-iOS/SmartDeviceLink/*`
+1. Run [clang-format](http://clang.llvm.org/docs/ClangFormat.html) using the [style file in the github repository](https://github.com/smartdevicelink/sdl_ios/blob/release/4.0.0/.clang-format). In terminal, run the script like this: `clang-format -i -style=file ./SmartDeviceLink-iOS/SmartDeviceLink/*`.
 
-1. The project file's version should be bumped to the new version number.
+1. The project file's version should be bumped to the new version number according to [semantic versioning 2.0.0](http://semver.org).
 ![Change the version in the xcode project version field](https://www.evernote.com/l/APrEY9AhYeJLfKNt0qBm4oQRBOKl_NC7K5QB/image.png)
 
 1. Change the version in [SDLProxy.m](https://github.com/smartdevicelink/sdl_ios/blob/b9c3d9f2ba9b3283505eb1ecf14449d667a08e79/SmartDeviceLink-iOS/SmartDeviceLink/SDLProxy.m#L45).
@@ -16,6 +16,6 @@ When working on a new release, there are a few steps that need to be taken. This
 ---
 After committing the new release and tagging it:
 
-1. Create a [new release](https://github.com/smartdevicelink/sdl_ios/releases) for the tag and add the highlights of the changes. For example, if there are breaking changes, any new features, or major changes or bugfixes.
+1. Create a [new release](https://github.com/smartdevicelink/sdl_ios/releases) for the tag and add the highlights of the changes. For example, if there are breaking changes, any new features, or major changes / bugfixes.
 
 1. Push the new release to cocoapods using command line: `pod trunk push SmartDeviceLink-iOS.podspec`.
