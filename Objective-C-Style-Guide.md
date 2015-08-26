@@ -27,7 +27,7 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 
 
 ## Imports
-* Start with local imports (.m files import their own header first), then import global headers after.
+* Order is: 1. Your own header (if in .m) 2. Framework headers 3. Local headers
 * Import alphabetically.
 * Use class forwarding in .h files whenever possible.
 
