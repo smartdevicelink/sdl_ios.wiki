@@ -19,3 +19,5 @@ After committing the new release and tagging it:
 1. Create a [new release](https://github.com/smartdevicelink/sdl_ios/releases) for the tag and add the highlights of the changes. For example, if there are breaking changes, any new features, or major changes / bugfixes.
 
 1. Push the new release to cocoapods using command line: `pod trunk push SmartDeviceLink-iOS.podspec`.
+
+1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file).
