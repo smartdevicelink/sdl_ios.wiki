@@ -37,6 +37,7 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 #### Properties
 * Use `strong` properties only if exposing a mutable object, or one that does not conform to `<NSCopying>`. Prefer `copy` in other instances.
 * Properties should be declared `nonatomic` by default unless there is a very good reason to use `atomic`, which will be rare.
+* Properties should be accessed and set using dot-syntax.
 
 #### Instance Variables
 * Collections should rarely, or never, be exposed publicly as mutable, they should also be read-only as much as possible. Collections that are mutable in the implementation should be exposed as so:
