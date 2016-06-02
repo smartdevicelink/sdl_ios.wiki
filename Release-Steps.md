@@ -13,6 +13,8 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Add the exhaustive changes to the CHANGELOG file.
 
+1. Generate Jazzy Documentation using a generate script that will exist shortly.
+
 ---
 After committing the new release and tagging it:
 
