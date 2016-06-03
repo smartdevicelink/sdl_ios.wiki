@@ -13,7 +13,7 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Add the exhaustive changes to the CHANGELOG file.
 
-1. Generate Jazzy Documentation using a generate script that will exist shortly.
+1. Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`.
 
 ---
 After committing the new release and tagging it:
@@ -22,4 +22,6 @@ After committing the new release and tagging it:
 
 1. Push the new release to cocoapods using command line: `pod trunk push SmartDeviceLink-iOS.podspec`.
 
-1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file).
+1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). (Double-check that this is now automatic)
+
+1. Add the docset to the release.
