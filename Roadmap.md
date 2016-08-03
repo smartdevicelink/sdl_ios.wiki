@@ -4,6 +4,27 @@ Roadmap
 This document will include an up-to-date representation of what major features and architecture changes are happened and are planned for the near and long-term future.
 
 
-## Working On
+## SDL iOS v4.2
+The goal of this release is the addition of minor features primarily for navigation.
 
-* **SDL v4.0** - Includes additional changes to allow a Head Unit to launch apps that have not been previously launched on the phone. This will reduce driver distraction and create a more streamlined experience.
+### Features
+* Add support for external transport encryption libraries (#400).
+* Add support for custom video encoder settings, improved defaults, and automatic video size based on RAIR display capabilities (#406, #383, #411, #400, #384).
+* Add a touch manager as boilerplate for turning touch callbacks during video into gesture recognizers (#423).
+* Add limited support for automatic IAP app launching (#431).
+
+## SDL iOS v4.3
+The goal of this release is to create a wholly new developer API. This creates a new way of reasoning about and interacting with SDL iOS.
+
+### Features
+* Automated lifecycle management
+* "Manager" concept of independent managers that provide a specific set of functionality centered around specific RPCs. Build a foundation for future managers.
+  * File Manager - automate the listing, upload, and deletion of remote files.
+  * Permissions Manager - automate keeping an up to date list of permitted RPCs.
+  * Lock Screen Manager - automate locking and unlocking the phone while showing appropriate artwork.
+
+## SDL iOS v5.0
+The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability). Code generation will be leveraged to make these easier to update in the future and for better compatibility with Swift.
+
+## SDL iOS v5.1
+New managers will be added on top of the v4.3 manager concept. The largest and most difficult to design will be a "view manager" which will provide a whole new way to reason about building and interacting with UI for SDL iOS. Others could be localization managers, TBT managers, etc.
