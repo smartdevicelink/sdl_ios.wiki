@@ -25,6 +25,13 @@ The goal of this release is to create a wholly new developer API. This creates a
 
 ## SDL iOS v5.0
 The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics). Code generation will be leveraged to make these easier to update in the future and for better compatibility with Swift.
+  * Do not destroy all transport and protocol objects on disconnection, and properly handle these states instead.
+  * Use code generation for RPCs, Structs, and Enums, and redesign these objects with proper atomicity, mutability, nullability, and generics in mind.
+  * Delete unneeded abstraction classes and protocols.
+  * Make all non-dev facing APIs private.
+  * Rewrite low-level classes to be fully testable.
 
 ## SDL iOS v5.1
 New managers will be added on top of the v4.3 manager concept. The largest and most difficult to design will be a "view manager" which will provide a whole new way to reason about building and interacting with UI for SDL iOS. Others could be localization managers, TBT managers, etc.
+  * View Manager - Write a manager framework for declaring UI and allow the manager to properly handle building the UI, handling RPCs, etc.
+  * Localization framework - Provide developers a manager framework for automating many localization issues in a similar manner to how iOS does natively.
