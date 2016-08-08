@@ -31,6 +31,7 @@ The goal of this release is to rebuild and restructure the lower-level component
   * Make all non-dev facing APIs private.
   * Rewrite low-level classes to be fully testable.
   * Rewrite logging classes to remove "Siphon", take advantage of queueing best practices, and take advantage of iOS 10's new logging system. Perhaps integrate a 3rd party solution.
+  * Move minimum version to iOS 7.0.
 
 ## SDL iOS v5.1
 New managers will be added on top of the v4.3 manager concept. The largest and most difficult to design will be a "view manager" which will provide a whole new way to reason about building and interacting with UI for SDL iOS. Others could be localization managers, TBT managers, etc.
