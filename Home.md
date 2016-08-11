@@ -27,7 +27,8 @@ The goal of this release is to rebuild and restructure the lower-level component
 
 ### Features
   * Do not destroy all transport and protocol objects on disconnection, and properly handle these states instead.
-  * Use code generation for RPCs, Structs, and Enums, and redesign these objects with proper atomicity, mutability, nullability, generics, and proper typing (no more NSNumbers) in mind.
+  * ~~Use code generation for RPCs, Structs, and Enums.~~
+  * Redesign RPC objects with proper atomicity, mutability, nullability, generics, and proper typing (no more NSNumbers) in mind.
   * Delete unneeded abstraction classes and protocols.
   * Make all non-dev facing APIs private.
   * Rewrite low-level classes to be fully testable.
