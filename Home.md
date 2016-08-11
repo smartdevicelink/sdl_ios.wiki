@@ -23,7 +23,7 @@ The goal of this release is to create a wholly new developer API. This creates a
   * Lock Screen Manager - automate locking and unlocking the phone while showing appropriate artwork.
 
 ## SDL iOS v5.0
-The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics). Code generation will be leveraged to make these easier to update in the future and for better compatibility with Swift.
+The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics).
 
 ### Features
   * Do not destroy all transport and protocol objects on disconnection, and properly handle these states instead.
