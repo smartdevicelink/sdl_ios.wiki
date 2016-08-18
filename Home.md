@@ -2,16 +2,6 @@
 
 This document will include an up-to-date representation of what major features and architecture changes are happened and are planned for the near and long-term future.
 
-
-## SDL iOS v4.2
-The goal of this release is the addition of minor features primarily for navigation.
-
-### Features
-* Add support for external transport encryption libraries (#400).
-* Add support for custom video encoder settings, improved defaults, and automatic video size based on RAIR display capabilities (#406, #383, #411, #400, #384).
-* Add a touch manager as boilerplate for turning touch callbacks during video into gesture recognizers (#423).
-* Add limited support for automatic IAP app launching (#431).
-
 ## SDL iOS v4.3
 The goal of this release is to create a wholly new developer API. This creates a new way of reasoning about and interacting with SDL iOS.
 
@@ -41,3 +31,13 @@ New managers will be added on top of the v4.3 manager concept. The largest and m
 ### Features
   * View Manager - Write a manager framework for declaring UI and allow the manager to properly handle building the UI, handling RPCs, etc.
   * Localization framework - Provide developers a manager framework for automating many localization issues in a similar manner to how iOS does natively.
+
+# Launched
+## SDL iOS v4.2 (Launched 2016-08)
+The goal of this release is the addition of minor features primarily for navigation.
+
+### Features
+* Add support for external transport encryption libraries (#400).
+* Add support for custom video encoder settings, improved defaults, and automatic video size based on RAIR display capabilities (#406, #383, #411, #400, #384).
+* Add a touch manager as boilerplate for turning touch callbacks during video into gesture recognizers (#423).
+* Add limited support for automatic IAP app launching (#431).
