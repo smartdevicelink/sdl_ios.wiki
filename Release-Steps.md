@@ -2,7 +2,7 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Run [clang-format](http://clang.llvm.org/docs/ClangFormat.html) using the [style file in the github repository](https://github.com/smartdevicelink/sdl_ios/blob/release/4.0.0/.clang-format). In terminal, run the script like this: `clang-format -i -style=file ./SmartDeviceLink-iOS/SmartDeviceLink/*`.
 
-1. The project file's version should be bumped to the new version number according to [semantic versioning 2.0.0](http://semver.org).
+1. The project file's version should be bumped to the new version number according to [semantic versioning 2.0.0](http://semver.org). The example project should also be bumped.
 ![Change the version in the xcode project version field](https://www.evernote.com/l/APrEY9AhYeJLfKNt0qBm4oQRBOKl_NC7K5QB/image.png)
 
 1. Change the version in [SDLProxy.m](https://github.com/smartdevicelink/sdl_ios/blob/b9c3d9f2ba9b3283505eb1ecf14449d667a08e79/SmartDeviceLink-iOS/SmartDeviceLink/SDLProxy.m#L45).
