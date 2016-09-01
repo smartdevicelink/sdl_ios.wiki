@@ -32,6 +32,11 @@ New managers will be added on top of the v4.3 manager concept. The largest and m
   * View Manager - Write a manager framework for declaring UI and allow the manager to properly handle building the UI, handling RPCs, etc.
   * Localization framework - Provide developers a manager framework for automating many localization issues in a similar manner to how iOS does natively.
 
+## SDL iOS v5.2
+Adding a way for developers to provide extension managers we don't necessarily want in the core library, but can be added as needed. These may be provided by OEMs for additional features, or created by developers as needed.
+
+* Generic Extensions
+
 # Launched
 ## SDL iOS v4.2 (Launched 2016-08)
 The goal of this release is the addition of minor features primarily for navigation.
