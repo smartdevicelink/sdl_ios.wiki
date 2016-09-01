@@ -35,6 +35,7 @@ New managers will be added on top of the v4.3 manager concept. The largest and m
 ## SDL iOS v5.2
 Adding a way for developers to provide extension managers we don't necessarily want in the core library, but can be added as needed. These may be provided by OEMs for additional features, or created by developers as needed.
 
+### Features
 * Generic Extensions
 
 # Launched
