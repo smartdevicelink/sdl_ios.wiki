@@ -2,16 +2,6 @@
 
 This document will include an up-to-date representation of what major features and architecture changes are happened and are planned for the near and long-term future.
 
-## SDL iOS v4.3
-The goal of this release is to create a wholly new developer API. This creates a new way of reasoning about and interacting with SDL iOS.
-
-### Features
-* Automated lifecycle management
-* "Manager" concept of independent managers that provide a specific set of functionality centered around specific RPCs. Build a foundation for future managers.
-  * File Manager - automate the listing, upload, and deletion of remote files.
-  * Permissions Manager - automate keeping an up to date list of permitted RPCs.
-  * Lock Screen Manager - automate locking and unlocking the phone while showing appropriate artwork.
-
 ## SDL iOS v5.0
 The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics).
 
@@ -39,6 +29,16 @@ Adding a way for developers to provide extension managers we don't necessarily w
 * Generic Extensions
 
 # Launched
+## SDL iOS v4.3 (Launched 2016-11)
+The goal of this release is to create a wholly new developer API. This creates a new way of reasoning about and interacting with SDL iOS.
+
+### Features
+* Automated lifecycle management
+* "Manager" concept of independent managers that provide a specific set of functionality centered around specific RPCs. Build a foundation for future managers.
+  * File Manager - automate the listing, upload, and deletion of remote files.
+  * Permissions Manager - automate keeping an up to date list of permitted RPCs.
+  * Lock Screen Manager - automate locking and unlocking the phone while showing appropriate artwork.
+
 ## SDL iOS v4.2 (Launched 2016-08)
 The goal of this release is the addition of minor features primarily for navigation.
 
