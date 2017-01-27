@@ -1,1 +1,1 @@
-Copyright 2016 Ford Motor Company
+Copyright 2017 SmartDeviceLink Consortium
