@@ -3,30 +3,37 @@
 This document will include an up-to-date representation of what major features and architecture changes are happened and are planned for the near and long-term future.
 
 ## SDL iOS v5.0
-The goal of this release is to rebuild and restructure the lower-level components of SDL iOS. Many of the lower-level protocol components are not only poorly designed, but dangerously so. Many are unfortunately public classes, these must be made private. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics).
+The goal of this release is to rebuild and restructure aspects of the library that have not been updated since its inception. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics). Several classes will be removed and replaced, for example the `SDLRPCRequestFactory` will be replaced with `init` methods on individual classes. Other higher-level features will be updated in ways that will break backward compatibility.
+
+A goal that has been deferred is to remove non-developer facing APIs that are unfortunately public. This will occur in a 6.0 release later in the year. This API has been deprecated since SDL v4.3.
 
 ### Features
-  * Do not destroy all transport and protocol objects on disconnection, and properly handle these states instead.
-  * ~~Use code generation for RPCs, Structs, and Enums.~~
-  * Update RPC objects with proper atomicity, mutability, nullability, generics, and proper typing in mind.
-  * Delete unneeded abstraction classes and protocols.
-  * Make all non-dev facing APIs private.
-  * Rewrite low-level classes to be fully testable.
-  * Rewrite logging classes to remove "Siphon", take advantage of queueing best practices, and take advantage of iOS 10's new logging system. Perhaps integrate a 3rd party solution.
-  * Move minimum version to iOS 7.0.
+* Update RPC objects with proper atomicity, mutability, nullability, generics, typing, etc.
+* Move minimum version to iOS 8.0.
+* Update Streaming Media Manager to handle HMI states automatically and to provide greater flexibility.
+* Make sure SDL works well translated as a Swift API.
+* Replace or update the debug API to provide more advanced filtering and logging features.
+* Update handlers to provide more direct types, provide additional handlers.
 
 ## SDL iOS v5.1
-New managers will be added on top of the v4.3 manager concept. The largest and most difficult to design will be a "view manager" which will provide a whole new way to reason about building and interacting with UI for SDL iOS. Others could be localization managers, TBT managers, etc.
+Additional features will be added on top of the existing manager functionality. One goal is to provide a manager making `PerformInteractionChoiceSet`s easier.
 
 ### Features
-  * View Manager - Write a manager framework for declaring UI and allow the manager to properly handle building the UI, handling RPCs, etc.
-  * Localization framework - Provide developers a manager framework for automating many localization issues in a similar manner to how iOS does natively.
+* PerformInteraction / ChoiceSet Manager
+* Updated Language Support - Provide automatic support for switching between supported languages and using localizations.
 
 ## SDL iOS v5.2
 Adding a way for developers to provide extension managers we don't necessarily want in the core library, but can be added as needed. These may be provided by OEMs for additional features, or created by developers as needed.
 
 ### Features
 * Generic Extensions
+
+## SDL iOS 6.0
+Hide deprecated classes awaiting removal, specifically, the Proxy, Protocol, and Transport layers.
+
+### Features
+* Privatize layers that should not be public.
+* Restructure proxy, protocol, and transport layers to be unit testable and provide unit tests.
 
 # Launched
 ## SDL iOS v4.3 (Launched 2016-11)
