@@ -22,6 +22,6 @@ After committing the new release and tagging it:
 
 1. Push the new release to cocoapods using command line: `pod trunk push SmartDeviceLink-iOS.podspec`.
 
-1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). You may need to run specifically: `carthage archive --project-directory ./`
+1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). Specifically, build a new version using `carthage build --no-skip-current`, then run: `carthage archive --project-directory ./`
 
 1. Add the docset to the release.
