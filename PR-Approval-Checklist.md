@@ -13,7 +13,7 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] Proper logs have been added.
 - [ ] No debug specific code remains.
 - [ ] No code can be replaced with library methods.
-- [ ] Global code has been avoided as much as possible.
+- [ ] Global code (e.g. singletons) has been avoided as much as possible.
 - [ ] Values are not hard coded, but exist in configurations / constants.
 - [ ] Performance is acceptable and cannot be easily and obviously improved (e.g. by moving code to an async queue).
 - [ ] Design patterns have been used appropriately (e.g. Dependency Injection and Facade are two common patterns).
