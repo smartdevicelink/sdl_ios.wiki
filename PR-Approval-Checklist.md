@@ -30,7 +30,7 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] The code is designed for appropriate unit tests.
 - [ ] There are appropriate and comprehensive unit tests to cover what can and should be covered by unit tests.
 - [ ] If unit test coverage is deficient, appropriate unit tests have been suggested.
-- [ ] Do the unit tests test the intended functionality?
+- [ ] The unit tests test the intended functionality.
 - [ ] Tests *should not* cover built-in / 3rd party library functionality.
 
 ## Smoke Testing
