@@ -7,14 +7,13 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] Unit tests pass.
 
 ## General
-- [ ] I am able to understand all of the code without difficulty. Variable, method, and class names are clear. Comments are used sparingly and appropriately.
+- [ ] I am able to understand all of the code without difficulty. Variable, method, and class names follow convention and are clear.
 - [ ] Code is formatted correctly.
 - [ ] Code has not been duplicated (Don't Repeat Yourself).
 - [ ] Proper logs have been added.
 - [ ] No debug specific code remains.
 - [ ] No code can be replaced with library methods.
 - [ ] Global code has been avoided as much as possible.
-- [ ] Names follow convention and are clear.
 - [ ] Values are not hard coded, but exist in configurations / constants.
 - [ ] Performance is acceptable and cannot be easily and obviously improved (e.g. by moving code to an async queue).
 - [ ] Design patterns have been used appropriately (e.g. Dependency Injection and Facade are two common patterns).
@@ -24,8 +23,8 @@ All code reviews should occur within Github's code review interface, allowing yo
 
 ## Comments
 - [ ] There are no remaining TODOs or FIXMEs. HACKs are clearly labelled. There is no commented out code.
-- [ ] Inspected for appropriate comments where the code is unclear, or unusual behavior / edge-cases exist. Comments should be why, not what. Code should be clear enough that the what is obvious.
-- [ ] Methods and classes (especially public ones) have API documentation.
+- [ ] Comments are used sparingly where the code is unclear, or unusual behavior / edge-cases exist. Comments are why, not what.
+- [ ] Methods and classes (especially public ones) have API documentation explaining the what.
 
 ## Automated Testing
 - [ ] The code is designed for appropriate unit tests.
