@@ -10,7 +10,8 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] I am able to understand all of the code without difficulty. Variable, method, and class names are clear. Comments are used sparingly and appropriately.
 - [ ] Code is formatted correctly.
 - [ ] Code has not been duplicated (Don't Repeat Yourself).
-- [ ] Proper logs have been added. No debug specific code remains.
+- [ ] Proper logs have been added.
+- [ ] No debug specific code remains.
 - [ ] No code can be replaced with library methods.
 - [ ] Global code has been avoided as much as possible.
 - [ ] Names follow convention and are clear.
