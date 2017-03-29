@@ -29,13 +29,10 @@ All code reviews should occur within Github's code review interface, allowing yo
 ## Automated Testing
 - [ ] The code is designed for appropriate unit tests.
 - [ ] There are appropriate and comprehensive unit tests to cover what can and should be covered by unit tests.
-* If there are not, can you suggest appropriate unit tests?
+- [ ] If unit test coverage is deficient, appropriate unit tests have been suggested.
 - [ ] Do the unit tests test the intended functionality?
 - [ ] Tests *should not* cover built-in / 3rd party library functionality.
 
 ## Smoke Testing
 - [ ] Appropriate regression smoke testing has occurred. (TODO: Smoke test plan)
-* Tests have occurred that check SDL functionality still functions properly in common use cases.
-
 - [ ] Appropriate smoke testing which exercises the altered code / functionality has occurred. (TODO)
-* Run tests that exercise every new feature or bug fix, if applicable, try to break the feature / bug fix.
