@@ -2,7 +2,10 @@
 
 This document will include an up-to-date representation of what major features and architecture changes are happened and are planned for the near and long-term future.
 
-## SDL iOS v5.0
+## SDL iOS v4.6 (June 2017)
+The goal of this release is a major update to production IAP code and other various bug fixes. Additionally, a new Cocoapods spec will change the Cocoapods name to "SmartDeviceLink" for Swift compatibility reasons. The old spec will be deprecated.
+
+## SDL iOS v5.0 (September 2017)
 The goal of this release is to rebuild and restructure aspects of the library that have not been updated since its inception. RPCs, RPC Structs, and Enums are all difficult to update and add to, and unfortunately poorly designed (for example, enums are largely global, RPC properties are largely atomic, no nullability or generics). Several classes will be removed and replaced, for example the `SDLRPCRequestFactory` will be replaced with `init` methods on individual classes. Other higher-level features will be updated in ways that will break backward compatibility.
 
 A goal that has been deferred is to remove non-developer facing APIs that are unfortunately public. This will occur in a 6.0 release later in the year. This API has been deprecated since SDL v4.3.
@@ -15,18 +18,12 @@ A goal that has been deferred is to remove non-developer facing APIs that are un
 * Replace or update the debug API to provide more advanced filtering and logging features.
 * Update handlers to provide more direct types, provide additional handlers.
 
-## SDL iOS v5.1
+## SDL iOS v5.1 (December 2017)
 Additional features will be added on top of the existing manager functionality. One goal is to provide a manager making `PerformInteractionChoiceSet`s easier.
 
 ### Features
 * PerformInteraction / ChoiceSet Manager
 * Updated Language Support - Provide automatic support for switching between supported languages and using localizations.
-
-## SDL iOS v5.2
-Adding a way for developers to provide extension managers we don't necessarily want in the core library, but can be added as needed. These may be provided by OEMs for additional features, or created by developers as needed.
-
-### Features
-* Generic Extensions
 
 ## SDL iOS 6.0
 Hide deprecated classes awaiting removal, specifically, the Proxy, Protocol, and Transport layers.
