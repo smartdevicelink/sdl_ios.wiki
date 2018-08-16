@@ -9,6 +9,8 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Change the version number [in the podspec](https://github.com/smartdevicelink/sdl_ios/blob/f038a72665a3dd8efc0eff9e2e4f5db8e5105ede/SmartDeviceLink-iOS.podspec).
 
+1. [Change the SyncMsgVersion](https://github.com/smartdevicelink/sdl_ios/blob/570d60b3d3a102477cde9d3038c50b2fd8fe23eb/SmartDeviceLink/SDLRegisterAppInterface.m#L52) to match the implemented RPC spec.
+
 1. Change the README to reference the most current version.
 
 1. Add the exhaustive changes to the CHANGELOG file.
