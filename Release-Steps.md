@@ -22,7 +22,7 @@ After committing the new release and tagging it:
 
 1. Create a [new release](https://github.com/smartdevicelink/sdl_ios/releases) for the tag and add the highlights of the changes. For example, if there are breaking changes, any new features, or major changes / bugfixes.
 
-1. Push the new release to the primary cocoapod using command line: `pod trunk push SmartDeviceLink-iOS.podspec --allow-warnings`.
+1. Push the new release to the primary cocoapod using command line: `pod trunk push SmartDeviceLink.podspec --allow-warnings`.
 
 1. Push the new release to the secondary cocoapod using command line: `pod trunk push SmartDeviceLink-iOS.podspec --allow-warnings`.
 
