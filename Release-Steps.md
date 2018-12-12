@@ -15,7 +15,9 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Add the exhaustive changes to the CHANGELOG file.
 
-1. Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`.
+1. Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`. The changes will be committed.
+
+1. Commit the release to `develop`, merge it to `master` and tag it there (e.g. `4.3.0`, `4.3.0-alpha.1`, `4.3.0-rc.2`), then merge master back to develop.
 
 ---
 After committing the new release and tagging it:
@@ -28,4 +30,4 @@ After committing the new release and tagging it:
 
 1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). Specifically, build a new version using `carthage build --no-skip-current --platform ios`, then run: `carthage archive --project-directory ./`
 
-1. Add the docset to the release.
+1. Add the docset to the release found in `docs/docsets/`.
