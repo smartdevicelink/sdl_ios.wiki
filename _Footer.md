@@ -1,1 +1,1 @@
-Copyright 2017 SmartDeviceLink Consortium
+Copyright 2019 SmartDeviceLink Consortium
