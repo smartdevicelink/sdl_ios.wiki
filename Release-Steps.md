@@ -15,7 +15,7 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Add the exhaustive changes to the CHANGELOG file.
 
-1. Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`. The changes will be committed.
+1. Ensure that you have Jazzy installed on your system (`sudo gem install jazzy`). Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`. The changes will be committed.
 
 1. Ensure that the RPC_SPEC has released to the `master` branch and update the submodule to point to the new release tag (or to the HEAD of `master`, if no release of the RPC_SPEC is occurring).
 
