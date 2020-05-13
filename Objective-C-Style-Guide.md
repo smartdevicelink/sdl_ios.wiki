@@ -4,11 +4,10 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 
 
 ## Whitespace
-* Spaces not tabs
+* Spaces not tabs (4 spaces per indentation)
 * End files with a newline
 * Use whitespace to divide code into chunks
 * No trailing whitespace on lines
-
 
 ## Comments
 * Block comments should only exist for generated documentation. 
@@ -25,12 +24,10 @@ Partially based on the [Github](https://github.com/github/objective-c-style-guid
 // TODO: (Joel F.)[2015-03-22] Make sure we do the thing!
 ```
 
-
 ## Imports
 * Order is: 1. Your own header (if in .m) 2. Framework headers 3. Local headers
 * Import alphabetically.
 * Use class forwarding in .h files whenever possible.
-
 
 ## Declarations
 
@@ -54,7 +51,6 @@ file.m
 - (NSArray *)array {
     return [self.mutableArray copy];
 }
-
 ```
 
 * Always create properties instead of iVars. Private properties should be generated in an interface extension.
@@ -74,10 +70,8 @@ file.m
 
 * Protected methods should be declared in a class extension that subclasses implement and other classes do not.
 
-
 ## Constants
 * Prefer constants to inline string literals and numbers to more easily change them if necessary. Constants should be declared as `static` constants that are exported if public, and not `#define`.
-
 
 ## Expressions
 * Access properties and structs by dot-syntax, everything else (including idempotent methods) via bracket syntax.
@@ -172,12 +166,10 @@ NSString *someString = (isTrue ? @"YES" : @"NO");
 NSString *someOtherString = optionalValue ?: defaultValue;
 ```
 
-
 ## Exceptions and Errors
 * Never use exceptions for flow control, only for programmer error.
 * Use NSError to indicate all other fault types. To indicate that a method may error, receive an `NSError **` parameter.
 * Make sure to test for nullability on the error argument before setting it.
-
 
 ## Preventing Bugs
 * Only iterate over immutable collections. Convert mutable collections to immutable ones
