@@ -9,8 +9,6 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. [Change the SyncMsgVersion](https://github.com/smartdevicelink/sdl_ios/blob/570d60b3d3a102477cde9d3038c50b2fd8fe23eb/SmartDeviceLink/SDLRegisterAppInterface.m#L52) to match the implemented RPC spec.
 
-1. Change the README to reference the most current version.
-
 1. Add the exhaustive changes to the CHANGELOG file.
 
 1. Ensure that you have Jazzy installed on your system (`sudo gem install jazzy`). Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`. The changes will be committed.
