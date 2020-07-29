@@ -5,8 +5,6 @@ When working on a new release, there are a few steps that need to be taken. This
 1. The project file's version should be bumped to the new version number according to [semantic versioning 2.0.0](http://semver.org). The example project should also be bumped.
 ![Change the version in the xcode project version field](https://www.evernote.com/l/APrEY9AhYeJLfKNt0qBm4oQRBOKl_NC7K5QB/image.png)
 
-1. Change the version in [SDLProxy.m](https://github.com/smartdevicelink/sdl_ios/blob/b9c3d9f2ba9b3283505eb1ecf14449d667a08e79/SmartDeviceLink-iOS/SmartDeviceLink/SDLProxy.m#L45).
-
 1. Change the version number [in the podspec](https://github.com/smartdevicelink/sdl_ios/blob/f038a72665a3dd8efc0eff9e2e4f5db8e5105ede/SmartDeviceLink-iOS.podspec).
 
 1. [Change the SyncMsgVersion](https://github.com/smartdevicelink/sdl_ios/blob/570d60b3d3a102477cde9d3038c50b2fd8fe23eb/SmartDeviceLink/SDLRegisterAppInterface.m#L52) to match the implemented RPC spec.
