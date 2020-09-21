@@ -9,6 +9,8 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Ensure that the RPC and protocol versions in the SDLGlobals file are up to date.
 
+1. Update to the newest BSON submodule.
+
 1. Add the exhaustive changes to the CHANGELOG file.
 
 1. Ensure that you have Jazzy installed on your system (`sudo gem install jazzy`). Generate Jazzy Documentation using (from the script directory) `bash generate-documentation.sh`. The changes will be committed.
