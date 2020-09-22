@@ -17,7 +17,7 @@ When working on a new release, there are a few steps that need to be taken. This
 
 1. Ensure that the RPC_SPEC has released to the `master` branch and update the submodule to point to the new release tag (or to the HEAD of `master`, if no release of the RPC_SPEC is occurring).
 
-1. Commit the release to `develop`, merge it to `master` and tag it there (e.g. `4.3.0`, `4.3.0-alpha.1`, `4.3.0-rc.2`), then merge master back to develop.
+1. Commit the release to `develop`, merge it to `master` (or for Beta / RC a `release/x.x.x` branch) and tag it there (e.g. `4.3.0`, `4.3.0-alpha.1`, `4.3.0-rc.2`), then merge master back to develop.
 
 ---
 After committing the new release and tagging it:
