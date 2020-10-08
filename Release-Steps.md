@@ -26,8 +26,14 @@ After committing the new release and tagging it:
 
 1. Push the new release to the secondary cocoapod using command line: `pod trunk push SmartDeviceLink-iOS.podspec --allow-warnings`.
 
-1. Add a binary archive to the release for Carthage using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). Specifically, build a new version using `carthage build --no-skip-current --platform ios`, then run: `carthage archive --project-directory ./`
+1. Add a binary archive to the release for Carthage (fat framework) using [this guide](https://github.com/Carthage/Carthage#archive-prebuilt-frameworks-into-one-zip-file). Specifically, build a new version using `carthage build --no-skip-current --platform ios`, then run: `carthage archive --project-directory ./`
   a. Temp: `carthage update --new-resolver --no-build # Or use bootstrap for a CI with a Cartfile.resolved
 ./carthage-build.sh --cache-builds --platform iOS,tvOS # Add --configuration Release-static if you choose static builds.`
+
+1. Add a binary xcframework archive for manual installation with the following commands:
+    1. `xcodebuild archive -project 'SmartDeviceLink-iOS.xcodeproj/' -scheme 'SmartDeviceLink' -configuration Release -destination 'generic/platform=iOS' -archivePath './SmartDeviceLink-Device.xcarchive' SKIP_INSTALL=NO`
+    1. `xcodebuild archive -project 'SmartDeviceLink-iOS.xcodeproj/' -scheme 'SmartDeviceLink' -configuration Release -destination 'generic/platform=iOS Simulator' -archivePath './SmartDeviceLink-Simulator.xcarchive' SKIP_INSTALL=NO`
+    1. `xcodebuild -create-xcframework -framework './SmartDeviceLink-Device.xcarchive/Products/Library/Frameworks/SmartDeviceLink.framework/' -framework './SmartDeviceLink-Simulator.xcarchive/Products/Library/Frameworks/SmartDeviceLink.framework/' -output './SmartDeviceLink.xcframework'`
+    1. Compress the `.xcframework` and add the it to the release.
 
 1. Add the docset to the release found in `docs/docsets/`.
