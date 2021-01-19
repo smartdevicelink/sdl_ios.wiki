@@ -20,7 +20,6 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] Code is flexible, scalable, and maintainable. It can be easily added to and modified without requiring major revisions and API changes. A component could be replaced with a better one without much difficulty.
 - [ ] Each unit of code does one thing and one thing only (it follows the Single Responsibility Principle). No class or method is obviously too large.
 - [ ] Separation of Concerns is followed. Code is split into multiple tiers / layers as necessary.
-- [ ] New warnings have not been added.
 
 ### RPC Updates
 - [ ] New files are placed into the `public` folder on the file system.
@@ -37,7 +36,6 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] If unit test coverage is deficient, appropriate unit tests have been suggested.
 - [ ] The unit tests test the intended functionality.
 - [ ] Tests *should not* cover built-in / 3rd party library functionality.
-- [ ] Unit tests all pass.
 
 ## Smoke Testing
 - [ ] Appropriate regression smoke testing has occurred. (TODO: Smoke test plan)
