@@ -20,6 +20,7 @@ All code reviews should occur within Github's code review interface, allowing yo
 - [ ] Code is flexible, scalable, and maintainable. It can be easily added to and modified without requiring major revisions and API changes. A component could be replaced with a better one without much difficulty.
 - [ ] Each unit of code does one thing and one thing only (it follows the Single Responsibility Principle). No class or method is obviously too large.
 - [ ] Separation of Concerns is followed. Code is split into multiple tiers / layers as necessary.
+- [ ] `NS_ASSUME_NONNULL_BEGIN` / `NS_ASSUME_NONNULL_END` tags exist in all .h and .m files.
 
 ### RPC Updates
 - [ ] New files are placed into the `public` folder on the file system.
