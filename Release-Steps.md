@@ -33,3 +33,4 @@ After committing the new release and tagging it:
     1. Compress the `.xcframework` and add the it to the release.
 
 1. Add the docset to the release found in `docs/docsets/`.
+1. Rename the docset and framework similar to older releases
